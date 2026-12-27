@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+/* Bechedaw colours: ink indigo, marigold, vermilion and leaf green */
+@plugin 'daisyui/theme' {
+  name: 'haat';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffaf1;
+  --color-base-200: #f8efdf;
+  --color-base-300: #eadcc2;
+  --color-base-content: #1d1b38;
+  --color-primary: #3b2fb5;
+  --color-primary-content: #ffffff;
+  --color-secondary: #c93a17;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffb703;
+  --color-accent-content: #241a00;
+  --color-neutral: #1d1b38;
+  --color-neutral-content: #fffaf1;
+  --color-info: #2563eb;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-error: #c81e3a;
+  --color-error-content: #ffffff;
+  --radius-box: 1.25rem;
+  --radius-field: 0.75rem;
+}
+@plugin 'daisyui/theme' {
+  name: 'haatnight';
+  color-scheme: dark;
+  --color-base-100: #12112a;
+  --color-base-200: #191838;
+  --color-base-300: #2a2852;
+  --color-base-content: #f4efe4;
+  --color-primary: #a89cff;
+  --color-primary-content: #14103a;
+  --color-secondary: #ff7a59;
+  --color-secondary-content: #2b0900;
+  --color-accent: #ffc633;
+  --color-accent-content: #241a00;
+  --color-neutral: #08071a;
+  --color-neutral-content: #f4efe4;
+  --color-info: #60a5fa;
+  --color-success: #4ade80;
+  --color-success-content: #052e16;
+  --color-warning: #fbbf24;
+  --color-error: #fb7185;
+  --color-error-content: #3b0010;
+  --radius-box: 1.25rem;
+  --radius-field: 0.75rem;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', system-ui, sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .panel { @apply rounded-box border border-base-300 bg-base-100 p-5 shadow-sm; }
+  /* price tag shape, the visual signature of the site */
+  .price-tag {
+    @apply inline-flex items-center gap-1 bg-accent text-accent-content font-bold py-1 pr-3 pl-5;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    position: relative;
+  }
+  .price-tag::before {
+    content: '';
+    @apply absolute left-2.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-base-100;
+  }
+}
+
+.marquee { display: flex; width: max-content; animation: slide 28s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px) rotate(1.5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .float { animation: none; }
+}
