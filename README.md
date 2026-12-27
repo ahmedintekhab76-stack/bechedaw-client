@@ -1,0 +1,33 @@
+# Bechedaw.com (Client)
+
+A community buy and sell marketplace for pre-owned goods with three roles: Admin, Seller and Buyer.
+
+**Live URL:** add-your-netlify-link-here
+**Server repository:** add-your-server-repo-link-here
+
+## Key features
+- Buy or Sell registration, seller approval, role based dashboards
+- Listing approval, search, filter, sort and pagination
+- Stripe payment with server side verification
+- Orders, reviews, wishlist with price drop alerts, PDF receipt
+- Bechedaw Assistant (Google Gemini) that recommends real listings
+- Charts from MongoDB aggregation, notifications
+- Dark mode, magnetic buttons, 3D tilt cards, scroll animations
+
+## Test accounts
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@bechedaw.com | Demo123 |
+| Seller | seller@bechedaw.com | Demo123 |
+| Buyer | buyer@bechedaw.com | Demo123 |
+
+Stripe test card: `4242 4242 4242 4242`
+
+## npm packages
+next, react, react-dom, better-auth, mongodb, tailwindcss, @tailwindcss/postcss, daisyui, motion, lucide-react, react-hot-toast, recharts, jspdf
+
+## Run locally
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill it
+3. `npm run seed` (once)
+4. `npm run dev` and open http://localhost:3000
