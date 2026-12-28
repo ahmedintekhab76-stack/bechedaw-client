@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Bell, Menu, Search, X } from 'lucide-react';
+import { Armchair, Baby, BadgePercent, Bell, Bike, BookOpen, Camera, ChevronDown, Dumbbell, Gamepad2, Laptop, Menu, Music, Refrigerator, Search, Shirt, Shuffle, Smartphone, Tag, X } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { authClient } from '@/lib/auth-client';
 import { useApi, api } from '@/lib/api';
 import { dashboardPath } from '@/lib/utils';
@@ -12,6 +13,57 @@ import { Magnetic } from './effects';
 import ThemeSwitch from './ThemeSwitch';
 
 const LINKS = [['/', 'Home'], ['/listings', 'Browse Listings'], ['/categories', 'Categories'], ['/about', 'About Us'], ['/contact', 'Contact']];
+
+const ICONS = { Electronics: Smartphone, Computers: Laptop, Furniture: Armchair, Vehicles: Bike, Books: BookOpen, Fashion: Shirt, 'Home Appliances': Refrigerator, Gaming: Gamepad2, Cameras: Camera, Sports: Dumbbell, Music, 'Kids and Toys': Baby };
+
+// Second menu row: every category, best deals and a random product
+function ShopBar() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const { data } = useApi('/categories', { auth: false });
+
+  async function surprise() {
+    const list = await api('/listings?limit=50', { auth: false }).catch(() => null);
+    const items = list?.items || [];
+    if (items.length) router.push(`/listings/${items[Math.floor(Math.random() * items.length)]._id}`);
+  }
+
+  return (
+    <div className="border-t border-base-300/60" onMouseLeave={() => setOpen(false)}>
+      <div className="wrap flex items-center gap-1 overflow-x-auto py-1.5 text-sm">
+        <button type="button" className="btn btn-primary btn-xs rounded-full" onClick={() => setOpen(!open)} onMouseEnter={() => setOpen(true)} aria-expanded={open}>
+          <Menu size={13} /> Shop all <ChevronDown size={13} />
+        </button>
+        {data?.slice(0, 12).map((c) => (
+          <Link key={c._id} href={`/listings?category=${c._id}`} className="btn btn-ghost btn-xs rounded-full font-medium whitespace-nowrap">{c.name}</Link>
+        ))}
+        <Link href="/listings?sort=price-low" className="btn btn-ghost btn-xs ml-auto rounded-full text-secondary whitespace-nowrap"><BadgePercent size={14} /> Best deals</Link>
+        <button type="button" className="btn btn-ghost btn-xs rounded-full whitespace-nowrap" onClick={surprise}><Shuffle size={14} /> Surprise me</button>
+      </div>
+      <AnimatePresence>
+        {open && data && (
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            className="absolute inset-x-0 top-full border-b border-base-300 bg-base-100 shadow-2xl">
+            <div className="wrap grid max-h-[65vh] grid-cols-2 gap-3 overflow-y-auto py-5 md:grid-cols-4 lg:grid-cols-6">
+              {data.map((c, i) => {
+                const Icon = ICONS[c.name] || Tag;
+                return (
+                  <motion.div key={c._id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
+                    <Link href={`/listings?category=${c._id}`} onClick={() => setOpen(false)} className="panel glow-card group flex h-full flex-col items-center gap-2 p-4 text-center">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-primary text-primary-content transition-transform group-hover:-rotate-12 group-hover:scale-110"><Icon /></span>
+                      <span className="font-bold">{c.name}</span>
+                      <span className="text-xs opacity-60">{c.count} items</span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 function SearchBox({ onDone }) {
   const router = useRouter();
@@ -114,6 +166,7 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      {!path.startsWith('/dashboard') && <ShopBar />}
       {open && (
         <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="wrap flex flex-col gap-1 pb-4 xl:hidden">
           <div className="lg:hidden"><SearchBox onDone={() => setOpen(false)} /></div>

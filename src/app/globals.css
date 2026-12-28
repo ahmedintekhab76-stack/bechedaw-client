@@ -7,18 +7,18 @@
   name: 'haat';
   default: true;
   color-scheme: light;
-  --color-base-100: #fffaf1;
-  --color-base-200: #f8efdf;
-  --color-base-300: #eadcc2;
-  --color-base-content: #1d1b38;
-  --color-primary: #3b2fb5;
+  --color-base-100: #fffaf6;
+  --color-base-200: #fbefe8;
+  --color-base-300: #efdad6;
+  --color-base-content: #21102f;
+  --color-primary: #6a1fb0;
   --color-primary-content: #ffffff;
-  --color-secondary: #c93a17;
+  --color-secondary: #c2255c;
   --color-secondary-content: #ffffff;
-  --color-accent: #ffb703;
+  --color-accent: #ffb443;
   --color-accent-content: #241a00;
-  --color-neutral: #1d1b38;
-  --color-neutral-content: #fffaf1;
+  --color-neutral: #21102f;
+  --color-neutral-content: #fff5ee;
   --color-info: #2563eb;
   --color-success: #15803d;
   --color-success-content: #ffffff;
@@ -31,18 +31,18 @@
 @plugin 'daisyui/theme' {
   name: 'haatnight';
   color-scheme: dark;
-  --color-base-100: #12112a;
-  --color-base-200: #191838;
-  --color-base-300: #2a2852;
-  --color-base-content: #f4efe4;
-  --color-primary: #a89cff;
-  --color-primary-content: #14103a;
-  --color-secondary: #ff7a59;
+  --color-base-100: #120a1f;
+  --color-base-200: #1b1030;
+  --color-base-300: #33204f;
+  --color-base-content: #f8edf7;
+  --color-primary: #c99bff;
+  --color-primary-content: #21083d;
+  --color-secondary: #ff7aa8;
   --color-secondary-content: #2b0900;
-  --color-accent: #ffc633;
+  --color-accent: #ffc163;
   --color-accent-content: #241a00;
-  --color-neutral: #08071a;
-  --color-neutral-content: #f4efe4;
+  --color-neutral: #090412;
+  --color-neutral-content: #f8edf7;
   --color-info: #60a5fa;
   --color-success: #4ade80;
   --color-success-content: #052e16;
@@ -83,4 +83,39 @@ h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee, .float { animation: none; }
+}
+
+/* ---------- artistic layer ---------- */
+.aurora { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 45vmax; height: 45vmax; border-radius: 50%; filter: blur(90px); opacity: 0.22; animation: drift 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { top: -15vmax; left: -10vmax; background: var(--color-primary); }
+.aurora i:nth-child(2) { top: 30%; right: -18vmax; background: var(--color-secondary); animation-delay: -8s; }
+.aurora i:nth-child(3) { bottom: -20vmax; left: 25%; background: var(--color-accent); animation-delay: -15s; }
+@keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+
+.gradient-text { background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent), var(--color-primary)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s linear infinite; }
+@keyframes shimmer { to { background-position: 300% 0; } }
+
+/* every main button gets a light sweep and a small lift */
+.btn { position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.95); }
+.btn-primary, .btn-secondary, .btn-accent { box-shadow: 0 8px 22px -10px currentColor; }
+.btn-primary { background-image: linear-gradient(120deg, var(--color-primary), color-mix(in oklab, var(--color-primary), var(--color-secondary) 55%)); border-color: transparent; }
+.btn-primary::after, .btn-accent::after, .btn-secondary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%); transform: translateX(-120%); }
+.btn-primary:hover::after, .btn-accent:hover::after, .btn-secondary:hover::after { transform: translateX(120%); transition: transform 0.7s; }
+.btn-outline:hover { box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 45%, transparent); }
+.btn svg { transition: transform 0.25s; }
+.btn:hover svg { transform: translateX(2px) rotate(-8deg) scale(1.12); }
+.ripple { position: absolute; border-radius: 50%; background: rgb(255 255 255 / 0.5); transform: scale(0); animation: ripple 0.6s ease-out; pointer-events: none; }
+@keyframes ripple { to { transform: scale(3); opacity: 0; } }
+
+.glow-card { transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s; }
+.glow-card:hover { border-color: var(--color-secondary); box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-secondary) 70%, transparent); transform: translateY(-6px); }
+
+.confetti { position: fixed; top: -20px; width: 10px; height: 16px; z-index: 70; animation: fall 3.5s linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .gradient-text, .confetti { animation: none; }
 }

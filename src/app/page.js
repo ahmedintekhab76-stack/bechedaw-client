@@ -6,6 +6,7 @@ import { useApi } from '@/lib/api';
 import { Magnetic, Reveal, Tilt } from '@/components/effects';
 import { CardSkeletons, Empty, ErrorBox } from '@/components/ui';
 import ListingCard from '@/components/ListingCard';
+import Photo from '@/components/Photo';
 
 const STEPS = [
   [UserPlus, 'Create your account', 'Join as a Buyer or a Seller.'],
@@ -20,7 +21,27 @@ const WHY = [
   [MessageSquareHeart, 'Community Reviews', 'Only real buyers can review.'],
   [Bot, 'AI Shopping Assistant', 'Describe it and let the assistant find it.'],
 ];
-const HERO = [['phone', '৳18,500', 'top-0 left-4'], ['bicycle', '৳7,200', 'top-16 right-0'], ['chair', '৳2,400', 'bottom-0 left-16']];
+const HERO = [['hero-1', 'phone', 'Phones', 'top-0 left-4'], ['hero-2', 'bicycle', 'Bicycles', 'top-16 right-0'], ['hero-3', 'chair', 'Furniture', 'bottom-0 left-16']];
+const SLUGS = ['account', 'browse', 'payment', 'review'];
+const WHY_SLUGS = ['verified-sellers', 'moderated-listings', 'secure-payments', 'community-reviews', 'ai-assistant'];
+const COUNTERS = [[BadgeCheck, 'Verified sellers only'], [ShieldCheck, 'Every post checked'], [CreditCard, 'Server verified payment'], [MessageSquareHeart, 'Real buyer reviews']];
+
+// A row of products for one sort order
+function Shelf({ title, path, more }) {
+  const state = useApi(path, { auth: false });
+  if (!state.data?.items.length) return null;
+  return (
+    <section className="wrap py-10">
+      <Reveal className="mb-8 flex items-end justify-between">
+        <h2 className="gradient-text text-3xl font-extrabold">{title}</h2>
+        <Link href={more} className="btn btn-outline btn-sm rounded-full">See more <ArrowRight size={15} /></Link>
+      </Reveal>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {state.data.items.map((item, i) => <Reveal key={item._id} delay={(i % 4) * 0.08}><ListingCard item={item} /></Reveal>)}
+      </div>
+    </section>
+  );
+}
 
 function Featured() {
   const featured = useApi('/listings?featured=true&limit=4', { auth: false });
@@ -47,12 +68,12 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-base-200">
+      <section className="relative overflow-hidden">
         <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
           <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
             <span className="price-tag text-sm">পুরনো জিনিস, নতুন মালিক</span>
             <h1 className="mt-5 text-4xl leading-tight font-extrabold sm:text-6xl">
-              Don&apos;t let it gather dust. <span className="text-secondary">Beche daw!</span>
+              Don&apos;t let it gather dust. <span className="gradient-text">Beche daw!</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg opacity-75">Buy and sell pre-owned phones, furniture, books and more with verified people in your community.</p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -61,13 +82,13 @@ export default function Home() {
             </div>
           </motion.div>
           <div className="relative mx-auto h-96 w-full max-w-md">
-            {HERO.map(([name, price, spot], i) => (
-              <div key={name} className={`absolute ${spot} float`} style={{ animationDelay: `${i * -2}s` }}>
+            {HERO.map(([photo, art, label, spot], i) => (
+              <div key={photo} className={`absolute ${spot} float`} style={{ animationDelay: `${i * -2}s` }}>
                 <Tilt>
-                  <figure className="w-48 rounded-box border border-base-300 bg-base-100 p-2 shadow-2xl sm:w-56">
-                    <img src={`/seed/${name}.svg`} alt={`Pre-owned ${name}`} className="rounded-xl" />
-                    <figcaption className="mt-2 flex items-center justify-between px-1 font-bold capitalize">{name}<span className="price-tag text-sm">{price}</span></figcaption>
-                  </figure>
+                  <Link href="/listings" className="glow-card block w-48 rounded-box border border-base-300 bg-base-100 p-2 shadow-2xl sm:w-60">
+                    <Photo name={photo} fallback={`/seed/${art}.svg`} alt={`Pre-owned ${label}`} className="aspect-[4/3] w-full rounded-xl object-cover" />
+                    <span className="mt-2 flex items-center justify-between px-1 font-bold">{label}<ArrowRight size={16} /></span>
+                  </Link>
                 </Tilt>
               </div>
             ))}
@@ -83,7 +104,18 @@ export default function Home() {
         </div>
       )}
 
+      <section className="wrap grid grid-cols-2 gap-4 pt-12 lg:grid-cols-4">
+        {COUNTERS.map(([Icon, label], i) => (
+          <Reveal key={label} delay={i * 0.08} className="panel glow-card flex items-center gap-3">
+            <Icon className="shrink-0 text-primary" /><span className="text-sm font-bold">{label}</span>
+          </Reveal>
+        ))}
+      </section>
+
       <Featured />
+      <Shelf title="Just arrived" path="/listings?limit=8" more="/listings" />
+      <Shelf title="Most loved right now" path="/listings?sort=popular&limit=4" more="/listings?sort=popular" />
+      <Shelf title="Budget friendly finds" path="/listings?sort=price-low&limit=4" more="/listings?sort=price-low" />
 
       <section className="bg-base-200 py-16">
         <div className="wrap">
@@ -91,10 +123,13 @@ export default function Home() {
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([Icon, title, text], i) => (
               <li key={title}>
-                <Reveal delay={i * 0.1} className="panel h-full text-center">
+                <Reveal delay={i * 0.1} className="h-full">
+                  <Link href={`/guide/${SLUGS[i]}`} className="panel glow-card block h-full text-center">
                   <span className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-primary text-primary-content"><Icon /></span>
                   <h3 className="font-bold">{i + 1}. {title}</h3>
                   <p className="mt-1 text-sm opacity-70">{text}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-secondary">Learn more <ArrowRight size={14} /></span>
+                  </Link>
                 </Reveal>
               </li>
             ))}
@@ -107,7 +142,7 @@ export default function Home() {
         {categories.loading && <CardSkeletons count={4} />}
         {categories.error && <ErrorBox message={categories.error} />}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {categories.data?.slice(0, 6).map((c) => (
+          {categories.data?.slice(0, 12).map((c) => (
             <Tilt key={c._id}>
               <Link href={`/listings?category=${c._id}`} className="panel block h-full p-3 text-center hover:border-primary">
                 <img src={c.image} alt={c.name} className="aspect-square w-full rounded-xl object-cover" />
@@ -123,10 +158,13 @@ export default function Home() {
         <h2 className="mb-8 text-3xl font-extrabold">Why choose Bechedaw.com?</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {WHY.map(([Icon, title, text], i) => (
-            <Reveal key={title} delay={i * 0.07} className="panel h-full">
-              <Icon className="mb-3 text-secondary" size={30} />
-              <h3 className="font-bold">{title}</h3>
-              <p className="mt-1 text-sm opacity-70">{text}</p>
+            <Reveal key={title} delay={i * 0.07} className="h-full">
+              <Link href={`/guide/${WHY_SLUGS[i]}`} className="panel glow-card block h-full">
+                <Icon className="mb-3 text-secondary" size={30} />
+                <h3 className="font-bold">{title}</h3>
+                <p className="mt-1 text-sm opacity-70">{text}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-secondary">Explore <ArrowRight size={14} /></span>
+              </Link>
             </Reveal>
           ))}
         </div>

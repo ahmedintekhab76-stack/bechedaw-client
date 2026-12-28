@@ -21,6 +21,13 @@ export default function Assistant() {
     end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [chat, busy, open]);
 
+  // Other parts of the site can open the chat
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener('open-assistant', show);
+    return () => window.removeEventListener('open-assistant', show);
+  }, []);
+
   async function ask(message) {
     if (!message.trim() || busy) return;
     setInput('');
@@ -36,7 +43,7 @@ export default function Assistant() {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-50">
+    <div className="fixed right-4 bottom-20 z-50">
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.95 }}

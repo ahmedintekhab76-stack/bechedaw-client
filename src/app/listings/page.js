@@ -29,6 +29,12 @@ function Browse() {
   return (
     <div className="wrap py-10">
       <Title sub={list.data ? `${list.data.total} items found` : 'Searching...'}>Browse listings</Title>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {[{ _id: '', name: 'All' }, ...(categories.data || [])].map((c) => (
+          <button key={c._id} type="button" onClick={() => router.push(c._id ? `/listings?category=${c._id}` : '/listings')}
+            className={`btn btn-sm rounded-full ${value('category') === c._id ? 'btn-primary' : ''}`}>{c.name}</button>
+        ))}
+      </div>
       <form key={`${query}-${categories.data?.length}`} onSubmit={apply} className="panel mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <input name="q" defaultValue={value('q')} placeholder="Search title or description" aria-label="Search" className="input w-full" />
         <select name="category" defaultValue={value('category')} aria-label="Category" className="select w-full">
