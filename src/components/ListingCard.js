@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { MapPin, Heart, Eye, Zap } from 'lucide-react';
 import { Tilt } from './effects';
+import FullImage from './FullImage';
 import { taka } from '@/lib/utils';
 import { send } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
@@ -21,6 +22,7 @@ export default function ListingCard({ item }) {
         <div className="relative aspect-[4/3] overflow-hidden bg-base-200">
           <img src={item.images?.[0]} alt={item.title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-110" />
           <span className="badge badge-neutral absolute top-3 left-3 capitalize">{item.condition}</span>
+          <FullImage src={item.images?.[0]} alt={item.title} className="top-12 right-2" />
           <button type="button" onClick={openPreview} className="btn btn-accent btn-sm absolute inset-x-6 bottom-3 rounded-full transition-all md:translate-y-14 md:group-hover:translate-y-0 md:focus-visible:translate-y-0">
             <Zap size={15} /> Quick view
           </button>

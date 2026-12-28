@@ -8,6 +8,7 @@ import { authClient } from '@/lib/auth-client';
 import { date, taka } from '@/lib/utils';
 import { Badge, Load } from '@/components/ui';
 import { Magnetic, Tilt } from '@/components/effects';
+import FullImage from '@/components/FullImage';
 
 export default function ListingDetails() {
   const { id } = useParams();
@@ -25,7 +26,10 @@ export default function ListingDetails() {
           return (
             <div className="grid gap-8 lg:grid-cols-2">
               <div>
-                <Tilt><img src={item.images[shown] || item.images[0]} alt={item.title} className="aspect-[4/3] w-full rounded-box border border-base-300 object-cover" /></Tilt>
+                <div className="relative">
+                  <Tilt><img src={item.images[shown] || item.images[0]} alt={item.title} className="aspect-[4/3] w-full rounded-box border border-base-300 object-cover" /></Tilt>
+                  <FullImage src={item.images[shown] || item.images[0]} alt={item.title} />
+                </div>
                 <div className="mt-3 flex gap-2">
                   {item.images.map((src, i) => (
                     <button key={src} type="button" onClick={() => setShown(i)} className={`size-16 overflow-hidden rounded-xl border-2 ${i === shown ? 'border-primary' : 'border-transparent'}`}>
