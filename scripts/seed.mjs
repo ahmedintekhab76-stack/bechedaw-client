@@ -23,7 +23,7 @@ async function account(name, email, accountType, extra = {}) {
   return users.findOne({ email });
 }
 
-await account('Site Admin', 'admin@bechedaw.com', 'buy', { role: 'admin' });
+await account('Site Admin', 'ahmedintekhab76@gmail.com', 'buy', { role: 'admin' });
 await account('Demo Buyer', 'buyer@bechedaw.com', 'buy', { phone: '01700000001', address: 'Chattogram' });
 const seller = await account('Demo Seller', 'seller@bechedaw.com', 'sell', { sellerStatus: 'approved', businessName: 'Haat Corner', phone: '01700000002' });
 await db.collection('sellerApplications').updateMany({ userId: String(seller._id) }, { $set: { status: 'approved' } });

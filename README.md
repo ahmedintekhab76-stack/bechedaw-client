@@ -17,7 +17,7 @@ A community buy and sell marketplace for pre-owned goods with three roles: Admin
 ## Test accounts
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@bechedaw.com | Demo123 |
+| Admin | ahmedintekhab76@gmail.com | Demo123 |
 | Seller | seller@bechedaw.com | Demo123 |
 | Buyer | buyer@bechedaw.com | Demo123 |
 
