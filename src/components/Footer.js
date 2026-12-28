@@ -43,8 +43,8 @@ export default function Footer() {
         <div className="space-y-2 text-sm">
           <h3 className="font-bold text-accent">Contact</h3>
           <p className="flex gap-2"><MapPin size={16} /> Chattogram, Bangladesh</p>
-          <p className="flex gap-2"><Phone size={16} /> +880 1700-000000</p>
-          <p className="flex gap-2"><Mail size={16} /> hello@bechedaw.com</p>
+          <p className="flex gap-2"><Phone size={16} /> +880 1861192101</p>
+          <p className="flex gap-2"><Mail size={16} /> ahmedintekhab76@gmail.com</p>
         </div>
         <div className="space-y-3 text-sm">
           <h3 className="font-bold text-accent">Newsletter</h3>

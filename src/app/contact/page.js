@@ -10,7 +10,7 @@ export default function Contact() {
   }
   return (
     <div className="wrap max-w-xl py-12">
-      <Title sub="hello@bechedaw.com · +880 1700-000000 · Chattogram">Contact us</Title>
+      <Title sub="ahmedintekhab76@gmail.com · +880 1861192101 · Chattogram">Contact us</Title>
       <form onSubmit={submit} className="panel space-y-3">
         <input required minLength={2} placeholder="Your name" aria-label="Name" className="input w-full" />
         <input required type="email" placeholder="Your email" aria-label="Email" className="input w-full" />
