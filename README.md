@@ -2,8 +2,8 @@
 
 A community buy and sell marketplace for pre-owned goods with three roles: Admin, Seller and Buyer.
 
-**Live URL:** add-your-netlify-link-here
-**Server repository:** add-your-server-repo-link-here
+**Live URL:** https://bechedaw-intekhab.netlify.app/
+**Server repository:** https://github.com/ahmedintekhab76-stack/bechedaw-server
 
 ## Key features
 - Buy or Sell registration, seller approval, role based dashboards
@@ -13,6 +13,10 @@ A community buy and sell marketplace for pre-owned goods with three roles: Admin
 - Bechedaw Assistant (Google Gemini) that recommends real listings
 - Charts from MongoDB aggregation, notifications
 - Dark mode, magnetic buttons, 3D tilt cards, scroll animations
+- Google social login
+- Shop all menu with 12 categories and 47 products
+- Quick view, full screen photo viewer and detail guide pages
+- Privacy policy page
 
 ## Test accounts
 | Role | Email | Password |
